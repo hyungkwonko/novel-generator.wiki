@@ -1,0 +1,1 @@
+This repo covers the novel generation project done in 2018.
