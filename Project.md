@@ -158,4 +158,62 @@ The title of the novel, BanHangA, is named after one of the training dataset's t
 The main drawback of AI written novels is that it does not have a big flow but a group of small streams. This is often a trend found in the latest web-novels but hard to be called as a flawless novel. Nevertheless, there are novels without plots. For example, the novelist D. Richardson wrote 'Pilgrimage' on 1915 using one of the famous writing technique nowadays, the stream of consciousness which proved that a novel can have a deviate format [10]. It was criticized not following the conventional writing style of that period but the assessment of her is quite opposite these days. Likewise,
 a new genre of art can be created from somewhere that was not expected at the beginning. Last but not least, the index to evaluate good novels remains as future work. This would make computers to generate a novel with pure beauty.
 
+<br><br>
 
+## *References* :information_source:
+[1] Bell, J. S., Write great fiction: plot and structure, Writer's Digest Books, pp.113-129 (2004)
+
+[2] Bengio, Y. and Ducharme, R., Vincent, P. and Janvin, C.. A neural probabilistic language model. Journal of Machine Learning Research, 3:1137{1155 (2003)
+
+[3] Bengio, Y., Frasconi, P., and Simard, P. The problem of learning long-term dependencies in recurrent networks. IEEE-ICNN93, San Francisco, CA, pp.1183-1188 (1993)
+
+[4] Chung, J., Gulcehre, C., Cho, K. and Bengio Y., Empirical evaluation of gated recurrent neural networks on sequence modeling. arXiv preprint arXiv:1412.3555 (2014)
+
+[5] Cui, Z., Ke, R., and Wang, Y., Deep bidirectional and unidirectional LSTM recurrent neural network for network-wide traffic speed prediction. arXiv preprint arXiv:1801.02143 (2018)
+
+[6] Gre, K., Srivastava, R. K., Koutnikk, J., Steunebrink, B. R, and Schmidhuber, J. LSTM: A Search Space Odyssey. arXiv preprint arXiv:1503.04069 (2015)
+
+[7] Graves, A. and Schmidhuber, J., Framewise phoneme classification with bidirectional LSTM networks, IEEE International Joint Conference on Neural Networks (IJCNN) (2005)
+
+[8] Hochreiter, S. and Schmidhuber, J., Long short term memory, Neural Computation, Vol.9(8), pp.1735{1780 (1997)
+
+[9] Huang, Z., Bidirectional LSTM-CRF models for sequence tagging, arXiv preprint arXiv:1508.01991 (2015)
+
+[10] Kim, B., A Novel without a plot: Modernist readership and boredom in Dorothy Richardson`s Pilgrimage,
+Feminist Studies in English Literature Vol.25(2) (2017)
+
+[11] Le, Q. and Mikolov, T., Distributed representations of sentences and documents. International Conference on Machine Learning (2014)
+
+[12] Lee, J., A study on creative writing by artificial intelligence and the destiny of the author, The Journal of Korean Fiction Research (2017)
+
+[13] Liu, B., Fu, J., Kato, M. P., Yoshikawa, M., Beyond narrative description: generating poetry from images by multi-adversarial training, arXiv preprint arXiv:1804.08473 (2018)
+
+[14] Mikolov, T., Chen, K., Corrado, G., and Dean, J.. Efficient estimation of word representations in vector space. arXiv preprint arXiv:1301.3781 (2013)
+
+[15] Olah, C., Understanding LSTM networks. Retrieved from http://colah.github.io/posts/2015-08-Understanding-LSTMs/ (2015)
+
+[16] Park, E. L., and Cho, S., KoNLPy: Korean natural language processing in Python (2014)
+
+[17] Pascanu, R., Mikolov, T. and Bengio, Y., On the difficulty of training recurrent neural networks. arXiv preprint arXiv:1211.5063 (2012)
+
+[18] Rakotomamonjy, A., DCASE 2017 - Task 1: Human-based greedy search of CNN architecture, detection, and classification of acoustic scenes and events (2017)
+
+[19] Rong, X., word2vec Parameter Learning Explained, arXiv preprint arXiv:1411.2738 (2014)
+
+[20] Schuster, M. and Paliwal, K. K., Bidirectional recurrent neural networks, IEEE Transactions on Signal Processing, Vol.45(11), pp.2673{2681 (1997)
+
+[21] Yi, X., Li, R., and Sun, M., Generating chinese classical poems with RNN encoder-decoder. arXiv preprint arXiv:1604.01537 (2016)
+
+[22] Zheng, C., Zhai, S. and Zhang, Z., A Deep Learning Approach for Expert Identication in Question Answering Communities, arXiv preprint arXiv:1711.05350 (2017)
+
+[23] Li, J., Monroe, W., Ritter, A., Galley, M., Gao, J. and Jurafsky D., Deep reinforcement learning for dialogue generation. arXiv preprint arXiv:1606.01541 (2016)
+
+[24] Young, T., Hazarika, D., Poria, S. and Cambria, E., Recent Trends in Deep Learning-Based Natural Language Processing. arXiv preprint arXiv:1708.02709 (2017)
+
+[25] Lebret, R., Grangier, D. and Auli, M.. Neural text generation from structured data with application to the biography domain. arXiv preprint arXiv:1603.07771 (2016)
+
+[26] 有嶺雷太, コンピュータが小説を書く日, 名古屋大学大学院工学研究科佐藤 松崎研究室 (2016)
+
+[27] Benjamin, Sunspring Final, Retrieved December 24, 2018, from https://www.docdroid.net/lCZ2fPA/sunspring-nal.pdf (2016)
+
+[28] Shelley, Look Away, Retrieved December 24, 2018, from http://stories.shelley.ai/lookaway/ (2017)
