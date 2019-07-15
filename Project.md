@@ -133,4 +133,5 @@ as a basic unit instead of two.
 
 
 ![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img13.png)
+![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img14.png)
 
