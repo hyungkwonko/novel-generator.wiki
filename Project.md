@@ -26,7 +26,7 @@ Using the motivations and datasets, we built 5 different LSTM-based AI models. E
 As the topmost companies like Google, PayPal, and Netflix are creating values by adopting deep learning models, the powerful performance of deep learning is proven in numerous fields including text generation. With the growth of the AI industry, many works of AI-based text generation that uses deep learning as a base architecture are announced these days. Nevertheless, the high level of human intervention all over the generating process is still the universal tendency we can
 nd among the works.
 
-The most well-known one is [26] that drew huge attention to the public passing the first screening of `The Nikkei Hoshi Shinichi Literary Award`. Though there are some negative properties to be pointed out. Firstly, the limitation of dialogue exists in that the conversational patterns are stuck in a few types, besides, the emotional interchange that people might expect from an ordinary novel does not appear as it contains many monologues. Finally and most importantly, as the professor who wrote this novel have admitted, there were too many human labors involved that it is hard to be deemed as pure work of AI [12]. On the same year, NYU AI researcher, R. Goodwin, wrote a script for a short lm as the work of AI-based text generation [27]. Moreover, he co-worked with a filmmaker, Oscar Sharp, and produced a real lm. Critics complimented on this work while acknowledging that it had somewhat an awkward and bizarre way of storytelling. Also, MIT added a record in this eld by introducing `Shelley' that writes horror stories on Twitter [28]. She was named after the mother of Frankenstein, M. Shelley and trained to write creepy stories. She is deep learning-based AI and the writing process is pretty much the same as the other AI-based text generators. She randomly picks a snippet of a text and writes stories using her artificial neural network. However, due to an incomplete training mechanism of online learning that learns from the crowd's feedback over time, she returns a better outcome when working with a human by taking turns.
+The most well-known one is [26] that drew huge attention to the public passing the first screening of `The Nikkei Hoshi Shinichi Literary Award`. Though there are some negative properties to be pointed out. Firstly, the limitation of dialogue exists in that the conversational patterns are stuck in a few types, besides, the emotional interchange that people might expect from an ordinary novel does not appear as it contains many monologues. Finally and most importantly, as the professor who wrote this novel have admitted, there were too many human labors involved that it is hard to be deemed as pure work of AI [12]. On the same year, NYU AI researcher, R. Goodwin, wrote a script for a short lm as the work of AI-based text generation [27]. Moreover, he co-worked with a filmmaker, Oscar Sharp, and produced a real lm. Critics complimented on this work while acknowledging that it had somewhat an awkward and bizarre way of storytelling. Also, MIT added a record in this eld by introducing 'Shelley' that writes horror stories on Twitter [28]. She was named after the mother of Frankenstein, M. Shelley and trained to write creepy stories. She is deep learning-based AI and the writing process is pretty much the same as the other AI-based text generators. She randomly picks a snippet of a text and writes stories using her artificial neural network. However, due to an incomplete training mechanism of online learning that learns from the crowd's feedback over time, she returns a better outcome when working with a human by taking turns.
 
 What listed above are breakthroughs in the work of AI-based text generation. But in reality, as mentioned before, all of them are criticized because of the huge amount of human intervention during the generating process. Mass media companies overstate as if AI can write an intact novel by itself, yet there is plenty of room for improvement.
 
@@ -50,12 +50,12 @@ Word2Vec provides an efficient way for computing vector representation of words 
 ### Doc2Vec
 ![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img6.png)
 Doc2Vec was proposed a year after Word2Vec had become public [11]. Doc2Vec represents a paragraph to a set of vectors that makes the computer to get a grip on the meaning of each sentence. The paragraph vectors can be trained by two methods - distributed memory and distributed bag of words - and uniquely determined with the words in it. On the other hand, the
-word vectors are shared through the entire dataset. For example, the word `apple' used at the first sentence has the same vector representation of that used in another sentence. In the model, the concatenation or average of word vectors is used to predict the next word. The paragraph vector represents the missing information from the present context and can work as an additional memory of the topic.
+word vectors are shared through the entire dataset. For example, the word 'apple' used at the first sentence has the same vector representation of that used in another sentence. In the model, the concatenation or average of word vectors is used to predict the next word. The paragraph vector represents the missing information from the present context and can work as an additional memory of the topic.
 ![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img7.png)
 
 <br><br>
 
-## *Data Preprocessing* :information_source:
+## *Data Preprocessing* 🔑
 Data preprocessing is the most important work for the best outcome. The work we have done is divided into 3 main parts which are PoS tagging, minimizing the number of named entities and sentence tagging.
 
 ### PoS tagging
@@ -187,7 +187,7 @@ a new genre of art can be created from somewhere that was not expected at the be
 
 [9] Huang, Z., Bidirectional LSTM-CRF models for sequence tagging, arXiv preprint arXiv:1508.01991 (2015)
 
-[10] Kim, B., A Novel without a plot: Modernist readership and boredom in Dorothy Richardson`s Pilgrimage,
+[10] Kim, B., A Novel without a plot: Modernist readership and boredom in Dorothy Richardson's Pilgrimage,
 Feminist Studies in English Literature Vol.25(2) (2017)
 
 [11] Le, Q. and Mikolov, T., Distributed representations of sentences and documents. International Conference on Machine Learning (2014)
