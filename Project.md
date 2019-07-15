@@ -36,12 +36,8 @@ because of the vanishing gradient problem [3]. LSTM was introduced in [8] to sol
 The previous approach of word embedding includes one-hot encoding however this was not suitable to capture the similarities and differences among the training words as well as it spent a lot of space because of its sparse characteristic. As a new methodology, NNLM was proposed [2] in early 2000 but took too much time in the training session. Though a few years later, Word2Vec was able to solve this by introducing forward and backward propagation that makes the
 model structure more simplified, which results in an outstanding performance [14]. Word2Vec is known to have two main advantages, memory efficiency and the ability to capture the relationships among the training words.
 
-<br>
-
 ### Word2Vec
 Word2Vec provides an efficient way for computing vector representation of words with CBoW and skip-gram method. CBoW is trained to predict the center word from the surroundings while skip-gram predicts surrounding words using the center one. Both of them are known for their good performance. But Skip-gram is more popular to researchers because CBoW requires more training time.
-
-<br>
 
 ### Doc2Vec
 ![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img6.png)
@@ -53,8 +49,6 @@ word vectors are shared through the entire dataset. For example, the word `apple
 
 ## *Data Preprocessing* :information_source:
 Data preprocessing is the most important work for the best outcome. The work we have done is divided into 3 main parts which are PoS tagging, minimizing the number of named entities and sentence tagging.
-
-<br>
 
 ### PoS tagging
 The biggest characteristic of Korean language is that it is an agglutinative language which requires to be analyzed
@@ -138,7 +132,7 @@ as a basic unit instead of two.
 
 <br><br>
 
-### Experiments
+## *Experiments* :information_source:
 
 #### Generating procedure
 The whole process of the experiment can be summed
@@ -155,8 +149,11 @@ Two BiLSTM layers were stacked, and the pooling layer was added on top of them. 
 #### Final output
 The title of the novel, BanHangA, is named after one of the training dataset's titles meaning rebellious child. The samples are saved in the [repo](https://github.com/hyungkwonko/novel-generator/tree/master/sample). These are also submitted to the web novel platform, [Blice](https://www.blice.co.kr/web/homescreen/main.kt) introduced as a novel written by artificial intelligence.
 
-8. Conclusion and Future Work
-The main drawback of AI written novels is that it does not have a big flow but a group of small streams. This is often a trend found in the latest web-novels but hard to be called as a flawless novel. Nevertheless, there are novels without plots. For example, the novelist D. Richardson wrote 'Pilgrimage' on 1915 using one of the famous writing technique nowadays, the stream of consciousness which proved that a novel can have a deviate format [10]. It was criticized not following conventional writing style of that period but the assessment of her is quite opposite these days. Likewise,
+<br><br>
+
+## *Conclusion and Future Work* :information_source:
+
+The main drawback of AI written novels is that it does not have a big flow but a group of small streams. This is often a trend found in the latest web-novels but hard to be called as a flawless novel. Nevertheless, there are novels without plots. For example, the novelist D. Richardson wrote 'Pilgrimage' on 1915 using one of the famous writing technique nowadays, the stream of consciousness which proved that a novel can have a deviate format [10]. It was criticized not following the conventional writing style of that period but the assessment of her is quite opposite these days. Likewise,
 a new genre of art can be created from somewhere that was not expected at the beginning. Last but not least, the index to evaluate good novels remains as future work. This would make computers to generate a novel with pure beauty.
 
 
