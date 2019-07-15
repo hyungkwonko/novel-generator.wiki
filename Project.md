@@ -153,5 +153,10 @@ up as below.
 Two BiLSTM layers were stacked, and the pooling layer was added on top of them. Parameters were chosen after many trials and tests but it was tough because the evaluation index to appreciate good novels was still absent. Mean squared error was used as a loss function instead of cross-entropy loss function since it was more suitable to capture the error between real vector and the predicted one. Lastly, Adam optimizer was used.
 
 #### Final output
-The title of the novel, BanHangA, is named after one of the training dataset's titles meaning rebellious child.
+The title of the novel, BanHangA, is named after one of the training dataset's titles meaning rebellious child. The samples are saved in the [repo](https://github.com/hyungkwonko/novel-generator/tree/master/sample). These are also submitted to the web novel platform, [Blice](https://www.blice.co.kr/web/homescreen/main.kt) introduced as a novel written by artificial intelligence.
+
+8. Conclusion and Future Work
+The main drawback of AI written novels is that it does not have a big flow but a group of small streams. This is often a trend found in the latest web-novels but hard to be called as a flawless novel. Nevertheless, there are novels without plots. For example, the novelist D. Richardson wrote 'Pilgrimage' on 1915 using one of the famous writing technique nowadays, the stream of consciousness which proved that a novel can have a deviate format [10]. It was criticized not following conventional writing style of that period but the assessment of her is quite opposite these days. Likewise,
+a new genre of art can be created from somewhere that was not expected at the beginning. Last but not least, the index to evaluate good novels remains as future work. This would make computers to generate a novel with pure beauty.
+
 
