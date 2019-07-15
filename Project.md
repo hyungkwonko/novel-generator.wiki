@@ -57,14 +57,14 @@ The biggest characteristic of Korean language is that it is an agglutinative lan
 by its morphemes thoroughly so that the computer can catch the root meaning of each word in a sentence. It consists of 9 particles officially but this is not enough to scrutinize the details. The `Kkma` class in `KoNLPy` package helps to tag words with its part of speech with 56 small groups [16]. Some of the instances are NNP(proper noun), NP(pronoun), OL(foreign language) and so on. This work is important in two perspectives.
 
 | Before PoS Tagging | After Pos Tagging |
-| ---  | --- |
+|:---:|:---:|
 | 사람은 | '사람/NNG', '은/JX' |
 | 은목걸이 | '은/NNG', '목걸이/NNG' |
 
 Firstly, there are homonyms that have to be distinguished. We can tell from the given example that the computer is properly getting the homonym such as '은' can be interpreted as 조사(JX) or 보통명사(NNG). The second one is because of the characteristic of an agglutinative language which results in many derivatives of a single verb. PoS tagging can handle this problem pretty well by picking out the root word of derivatives.
 
 | Before PoS Tagging | After Pos Tagging |
-| ---  | --- |
+|:---:|:---:|
 | 걷다가 | '걷/VV', '다가/ECD' |
 | 걸어서 | '걷/VV', '어서/ECD' |
 | 걸으니 | '걷/VV', '으니/ECD' |
@@ -76,7 +76,7 @@ The novel usually contains many characters, more than 10 is not a rare case even
 Sentence tagging was inspired by [1]. According to the author, the scene - a basic unit of the novel - works as one of four chords of fiction [1]. The two major chords are action and reaction, while the two minor chords are setup and deepening. Action and reaction tend to dominate, with the minor chords dropping in. He also claims that concatenating scenes can simply finish writing a novel. What we have done is tuning his idea a little bit so the model can utilize it. We set our goal to generate a scene by stacking three types of sentences instead of building a novel with four chords of scenes. We sorted sentences out with 3 main tags - **major sentence(a)**, **dialogue(b)** and **minor sentence(c)** - and divided the second part, the dialogue, into **beginning(x)**, **middle(y)** and **end(z)**. In addition to that, since there are many interrogative sentences in the dialogue, another **tag(q)** was added to mark on.
 
 | Tag | Meaning |
-| ---  | --- |
+|:---:|:---:|
 | a | Major sentence |
 | c | Minor sentence |
 | b x | Dialogue, Beginning |
@@ -90,3 +90,34 @@ put - that can have an effect on making the document vector. Running with this p
 >Before sentence tagging: 시끌시끌하던 예진이의 방쪽으로 슬쩍 고개를 돌려봤던 준호는 폭 한숨을 내쉬며 다시 영단어집으로 시선을 끌어내렸다. 하지만 저쪽방이 하도 소란스러워서 이내 책을 덮어버렸다. "아우 진짜 저게 누나만 아니었으면 확 그냥" "아니었음 어쩌려고 우리가 질게 뻔하잖아?" "하긴" 이 집의 맏딸이자 이 쌍둥이의 누나인 김전영 양은 키도 160이 채 안되고 전체적으로 몸이 작지만 특공무술 유단자이다.
 
 >After sentence tagging: 시끌시끌하던 예진이의 방쪽으로 슬쩍 고개를 돌려봤던 준호는 폭 한숨을 내쉬며 다시 영단어집으로 시선을 끌어내렸다 a. 하지만 저쪽방이 하도 소란스러워서 이내 책을 덮어버렸다 a. 아우 진짜 저게 누나만 아니었으면 확 그냥 b x. 아니었음 어쩌려고 우리가 질게 뻔하잖아 b y q. 하긴 b z. 이 집의 맏딸이자 이 쌍둥이의 누나인 김전영 양은 키도 160이 채 안되고 전체적으로 몸이 작지만 특공무술 유단자이다 c.
+
+<br><br>
+
+## *Models* :information_source:
+
+### Temperature function
+Temperature function is mostly used to normalize values within the softmax function. As avoid overfitting was essential in predicting the next sentence, we implemented it inside the model and optimized the parameter empirically. The application of it can be summarized as the following order.
+1. The BiLSTM model predicted a vector A.
+2. Found top N vectors that are similar to the predicted vector using cosine similarity.
+3. Normalized the cosine similarities to consider them as probabilities.
+4. Adjusted the calculated probabilities using the temperature function. The gap between probabilities can shrink or expand.
+5. Picked one vector randomly with the given probabilities.
+
+### Human-based greedy search
+The term human-based greedy search has already been used by a former researcher, A. Rakotomamonjy, in his work of acoustic scene classification with CNN architecture [18]. The main difference to the usual greedy search is the human involvement in selecting the best one. We made 5 slightly different models using BiLSTM and Doc2Vec that recommends the most suitable next sentence from the previous sentence or sentences. When each of them spits out a recommending sentence, the human is forced to choose among 5 of them. This process is repeated for pre-set times.
+
+### Model specification
+
+#### Model 1
+The first model is not different from the simple feedforward deep learning architecture. It only uses the previous sentence to predict the next one.
+
+#### Model 2
+The second model uses two previous sentences to predict the next one. Likewise, a total of 7 was picked and then one of them is finally picked with probabilities. Since the very first prediction cannot have the last two previous sentences, the first model is used at the first prediction.
+
+#### Model 3
+The third model uses all previous sentences to predict the next one. The other conditions are the same as the second model. The 3 models mentioned share the same document vectors for both training and prediction.
+
+#### Model 4 & Model 5
+The fourth and fifth model has a distinct architecture while the three above share the same document vectors and model structure. The only difference between the fourth and fifth model is that the latter regarded the 3 concatenated sentences
+as a basic unit instead of two.
+
