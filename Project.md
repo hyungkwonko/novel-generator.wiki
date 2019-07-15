@@ -25,6 +25,8 @@ As the topmost companies like Google, PayPal, and Netflix are creating values by
 <br><br>
 
 ## *Long Short Term Memory* :information_source:
+![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img4.png)
+![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img5.png)
 RNN is known for its bad performance when related information and the application of it is long in distance
 because of the vanishing gradient problem [3]. LSTM was introduced in [8] to solve this long term dependency. It consists of four main gates - input gate, forget gate, update cell state and output gate - which work interactively to decide what information ought to be stored or erased. Bidirectional RNN was first proposed in [20] and then it was modified for the LSTM. It is trained using both past and future information whereas the Vanilla LSTM only uses past information.
 
@@ -42,8 +44,10 @@ Word2Vec provides an efficient way for computing vector representation of words 
 <br>
 
 ### Doc2Vec
+![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img6.png)
 Doc2Vec was proposed a year after Word2Vec had become public [11]. Doc2Vec represents a paragraph to a set of vectors that makes the computer to get a grip on the meaning of each sentence. The paragraph vectors can be trained by two methods - distributed memory and distributed bag of words - and uniquely determined with the words in it. On the other hand, the
 word vectors are shared through the entire dataset. For example, the word `apple' used at the first sentence has the same vector representation of that used in another sentence. In the model, the concatenation or average of word vectors is used to predict the next word. The paragraph vector represents the missing information from the present context and can work as an additional memory of the topic.
+![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img7.png)
 
 <br><br>
 
@@ -70,6 +74,7 @@ Firstly, there are homonyms that have to be distinguished. We can tell from the 
 | 걸으니 | '걷/VV', '으니/ECD' |
 
 ### Minimizing the number of named entities
+![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img8.png)
 The novel usually contains many characters, more than 10 is not a rare case even in short stories. However, named entities can dominate the sentence vector. They should be minimized as much as they could to avoid negative influence in training the models.
 
 ### Sentence tagging
@@ -104,9 +109,11 @@ Temperature function is mostly used to normalize values within the softmax funct
 5. Picked one vector randomly with the given probabilities.
 
 ### Human-based greedy search
+![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img9.png)
 The term human-based greedy search has already been used by a former researcher, A. Rakotomamonjy, in his work of acoustic scene classification with CNN architecture [18]. The main difference to the usual greedy search is the human involvement in selecting the best one. We made 5 slightly different models using BiLSTM and Doc2Vec that recommends the most suitable next sentence from the previous sentence or sentences. When each of them spits out a recommending sentence, the human is forced to choose among 5 of them. This process is repeated for pre-set times.
 
 ### Model specification
+![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img10.png)
 
 #### Model 1
 The first model is not different from the simple feedforward deep learning architecture. It only uses the previous sentence to predict the next one.
@@ -118,6 +125,12 @@ The second model uses two previous sentences to predict the next one. Likewise, 
 The third model uses all previous sentences to predict the next one. The other conditions are the same as the second model. The 3 models mentioned share the same document vectors for both training and prediction.
 
 #### Model 4 & Model 5
+![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img11.png)
+![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img12.png)
+
 The fourth and fifth model has a distinct architecture while the three above share the same document vectors and model structure. The only difference between the fourth and fifth model is that the latter regarded the 3 concatenated sentences
 as a basic unit instead of two.
+
+
+![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img13.png)
 
