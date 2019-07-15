@@ -64,11 +64,12 @@ speech with 56 small groups [16]. Some of the instances
 are NNP(proper noun), NP(pronoun), OL(foreign language)
 and so on. This work is important in two perspectives.
 
+<center>
 | Before PoS Tagging | After Pos Tagging |
 | ---  | --- |
 | 사람은 | '사람/NNG', '은/JX' |
 | 은목걸이 | '은/NNG', '목걸이/NNG' |
-
+</center>
 --------
 
 Firstly, there are homonyms that have to be distinguished.
@@ -80,12 +81,13 @@ language which results in many derivatives
 of a single verb. PoS tagging can handle this problem
 pretty well by picking out the root word of derivatives.
 
------------
-Before PoS Tagging & After Pos Tagging \\
-걷다가 & `걷/VV', `다가/ECD' \\
-걸어서 & `걷/VV', `어서/ECD' \\
-걸으니 & `걷/VV', `으니/ECD' \\
----------
+<center>
+| Before PoS Tagging | After Pos Tagging |
+| ---  | --- |
+| 걷다가 | '걷/VV', '다가/ECD' |
+| 걸어서 | '걷/VV', '어서/ECD' |
+| 걸으니 | '걷/VV', '으니/ECD' |
+</center>
 
 5.2. Minimizing the number of named entities
 The novel usually contains many characters, more than
