@@ -145,6 +145,8 @@ up as below.
 
 #### Model architecture
 Two BiLSTM layers were stacked, and the pooling layer was added on top of them. Parameters were chosen after many trials and tests but it was tough because the evaluation index to appreciate good novels was still absent. Mean squared error was used as a loss function instead of cross-entropy loss function since it was more suitable to capture the error between real vector and the predicted one. Lastly, Adam optimizer was used.
+![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img15.png)
+
 
 #### Final output
 The title of the novel, BanHangA, is named after one of the training dataset's titles meaning rebellious child. The samples are saved in the [repo](https://github.com/hyungkwonko/novel-generator/tree/master/sample). These are also submitted to the web novel platform, [Blice](https://www.blice.co.kr/web/homescreen/main.kt) introduced as a novel written by artificial intelligence.
