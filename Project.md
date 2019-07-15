@@ -92,9 +92,14 @@ Sentence tagging was inspired by [1]. According to the author, the scene - a bas
 To explain each group in detail, the major sentence refers to a sentence that is crucially related to the main plot. If this sentence is removed from the novel, the story becomes really awkward and nonsensical. the minor sentence refers to a sentence that is opposite to the major sentence. Even though this sentence is not contained in the novel, it has no problem for readers to understand the content. But they are important because they work like a seasoning in the food which keeps the reader from being tired of following the main plot. In terms of Doc2Vec, each document vector is comprised of the vectorized set of PoS tagged words in a given sentence, including a sentence tag - that we have additionally
 put - that can have an effect on making the document vector. Running with this processed data, the model is able to understand how the sentences proceed. Below is the example of sentence tagging.
 
+![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img13.png)
+
 >Before sentence tagging: 시끌시끌하던 예진이의 방쪽으로 슬쩍 고개를 돌려봤던 준호는 폭 한숨을 내쉬며 다시 영단어집으로 시선을 끌어내렸다. 하지만 저쪽방이 하도 소란스러워서 이내 책을 덮어버렸다. "아우 진짜 저게 누나만 아니었으면 확 그냥" "아니었음 어쩌려고 우리가 질게 뻔하잖아?" "하긴" 이 집의 맏딸이자 이 쌍둥이의 누나인 김전영 양은 키도 160이 채 안되고 전체적으로 몸이 작지만 특공무술 유단자이다.
 
 >After sentence tagging: 시끌시끌하던 예진이의 방쪽으로 슬쩍 고개를 돌려봤던 준호는 폭 한숨을 내쉬며 다시 영단어집으로 시선을 끌어내렸다 a. 하지만 저쪽방이 하도 소란스러워서 이내 책을 덮어버렸다 a. 아우 진짜 저게 누나만 아니었으면 확 그냥 b x. 아니었음 어쩌려고 우리가 질게 뻔하잖아 b y q. 하긴 b z. 이 집의 맏딸이자 이 쌍둥이의 누나인 김전영 양은 키도 160이 채 안되고 전체적으로 몸이 작지만 특공무술 유단자이다 c.
+
+![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img14.png)
+
 
 <br><br>
 
@@ -113,7 +118,6 @@ Temperature function is mostly used to normalize values within the softmax funct
 The term human-based greedy search has already been used by a former researcher, A. Rakotomamonjy, in his work of acoustic scene classification with CNN architecture [18]. The main difference to the usual greedy search is the human involvement in selecting the best one. We made 5 slightly different models using BiLSTM and Doc2Vec that recommends the most suitable next sentence from the previous sentence or sentences. When each of them spits out a recommending sentence, the human is forced to choose among 5 of them. This process is repeated for pre-set times.
 
 ### Model specification
-![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img10.png)
 
 #### Model 1
 The first model is not different from the simple feedforward deep learning architecture. It only uses the previous sentence to predict the next one.
@@ -123,15 +127,31 @@ The second model uses two previous sentences to predict the next one. Likewise, 
 
 #### Model 3
 The third model uses all previous sentences to predict the next one. The other conditions are the same as the second model. The 3 models mentioned share the same document vectors for both training and prediction.
+![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img10.png)
+
 
 #### Model 4 & Model 5
+The fourth and fifth model has a distinct architecture while the three above share the same document vectors and model structure. The only difference between the fourth and fifth model is that the latter regarded the 3 concatenated sentences
+as a basic unit instead of two.
 ![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img11.png)
 ![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img12.png)
 
-The fourth and fifth model has a distinct architecture while the three above share the same document vectors and model structure. The only difference between the fourth and fifth model is that the latter regarded the 3 concatenated sentences
-as a basic unit instead of two.
+<br><br>
 
+### Experiments
 
-![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img13.png)
-![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img14.png)
+#### Generating procedure
+The whole process of the experiment can be summed
+up as below.
+1. Went through sentence embedding.
+2. Trained 5 models with embedded sentences.
+3. Predicted next sentence from each of the models. The first sentence was picked randomly from the dataset.
+4. Chose one among 5 recommended sentences. A scene was made by repeating this for user-given times.
+5. A novel is finished by concatenating scenes.
+
+#### Model architecture
+Two BiLSTM layers were stacked, and the pooling layer was added on top of them. Parameters were chosen after many trials and tests but it was tough because the evaluation index to appreciate good novels was still absent. Mean squared error was used as a loss function instead of cross-entropy loss function since it was more suitable to capture the error between real vector and the predicted one. Lastly, Adam optimizer was used.
+
+#### Final output
+The title of the novel, BanHangA, is named after one of the training dataset's titles meaning rebellious child.
 
