@@ -149,7 +149,7 @@ Two BiLSTM layers were stacked, and the pooling layer was added on top of them. 
 
 
 #### Final output
-The title of the novel, BanHangA, is named after one of the training dataset's titles meaning rebellious child. The samples are saved in the [repo](https://github.com/hyungkwonko/novel-generator/tree/master/sample). These are also submitted to the web novel platform, [Blice](https://www.blice.co.kr/web/homescreen/main.kt) introduced as a novel written by artificial intelligence.
+The title of the novel, BanHangA, is named after one of the training dataset's titles meaning rebellious child. The samples are saved in the [repo](https://github.com/hyungkwonko/novel-generator/tree/master/sample). These are also submitted to the web novel platform, [Blice](https://www.blice.co.kr/web/homescreen/main.kt), and introduced to the readers as a novel written by artificial intelligence.
 
 <br><br>
 
