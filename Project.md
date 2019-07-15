@@ -64,13 +64,11 @@ speech with 56 small groups [16]. Some of the instances
 are NNP(proper noun), NP(pronoun), OL(foreign language)
 and so on. This work is important in two perspectives.
 
----------
-Before PoS Tagging & After Pos Tagging \\
-\hline
-\abovespace \centering
-사람은 & `사람/NNG', `은/JX' \\
-\belowspace \centering
-은목걸이 & `은/NNG', `목걸이/NNG' \\
+| Before PoS Tagging | After Pos Tagging |
+| ---  | --- |
+| 사람은 | '사람/NNG', '은/JX' |
+| 은목걸이 | '은/NNG', '목걸이/NNG' |
+
 --------
 
 Firstly, there are homonyms that have to be distinguished.
