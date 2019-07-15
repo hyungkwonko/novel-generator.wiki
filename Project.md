@@ -47,110 +47,46 @@ word vectors are shared through the entire dataset. For example, the word `apple
 
 <br><br>
 
-5. Data Preprocessing
-Data preprocessing is the most important work for the
-best outcome. The work we have done is divided into
-3 main parts which are PoS tagging, minimizing the
-number of named entities and sentence tagging.
-5.1. PoS tagging
-The biggest characteristic of Korean language is that
-it is an agglutinative language which requires to be analyzed
-by its morphemes thoroughly so that the computer
-can catch the root meaning of each word in a
-sentence. It consists of 9 particles ocially but this is
-not enough to scrutinize the details. The Kkma class in
-KoNLPy package helps tagging words with its part of
-speech with 56 small groups [16]. Some of the instances
-are NNP(proper noun), NP(pronoun), OL(foreign language)
-and so on. This work is important in two perspectives.
+## *Data Preprocessing* :information_source:
+Data preprocessing is the most important work for the best outcome. The work we have done is divided into 3 main parts which are PoS tagging, minimizing the number of named entities and sentence tagging.
 
-<center>
+<br>
+
+### PoS tagging
+The biggest characteristic of Korean language is that it is an agglutinative language which requires to be analyzed
+by its morphemes thoroughly so that the computer can catch the root meaning of each word in a sentence. It consists of 9 particles officially but this is not enough to scrutinize the details. The `Kkma` class in `KoNLPy` package helps to tag words with its part of speech with 56 small groups [16]. Some of the instances are NNP(proper noun), NP(pronoun), OL(foreign language) and so on. This work is important in two perspectives.
+
 | Before PoS Tagging | After Pos Tagging |
 | ---  | --- |
 | 사람은 | '사람/NNG', '은/JX' |
 | 은목걸이 | '은/NNG', '목걸이/NNG' |
-</center>
---------
 
-Firstly, there are homonyms that have to be distinguished.
-We can tell from the given example that the
-computer is properly getting the homonym such as '은'
-can be interpreted as 조사(JX) or 보통명사(NNG). The
-second one is because of the characteristic of an agglutinative
-language which results in many derivatives
-of a single verb. PoS tagging can handle this problem
-pretty well by picking out the root word of derivatives.
+Firstly, there are homonyms that have to be distinguished. We can tell from the given example that the computer is properly getting the homonym such as '은' can be interpreted as 조사(JX) or 보통명사(NNG). The second one is because of the characteristic of an agglutinative language which results in many derivatives of a single verb. PoS tagging can handle this problem pretty well by picking out the root word of derivatives.
 
-<center>
 | Before PoS Tagging | After Pos Tagging |
 | ---  | --- |
 | 걷다가 | '걷/VV', '다가/ECD' |
 | 걸어서 | '걷/VV', '어서/ECD' |
 | 걸으니 | '걷/VV', '으니/ECD' |
-</center>
 
-5.2. Minimizing the number of named entities
-The novel usually contains many characters, more than
-10 is not a rare case even in short stories. However,
-named entities can dominate the sentence vector. They
-should be minimized as much as they could to avoid
-negative in
-uence in training the models.
-5.3. Sentence tagging
-Sentence tagging was inspired by [1]. According to the
-author, the scene - a basic unit of the novel - works
-as one of four chords of ction [1]. The two major
-chords are action and reaction, while the two minor
-chords are setup and deepening. Action and reaction
-tend to dominate, with the minor chords dropping in.
-He also claims that concatenating scenes can simply
-nish writing a novel.
-What we have done is tuning his idea a little bit so the
-model can utilize it.We set our goal to generate a scene
-by stacking three types of sentences instead of building
-a novel with four chords of scenes. We sorted sentences
-out with 3 main tags - major sentence(a), dialogue(b)
-and minor sentence(c) - and divided the second part,
-the dialogue, into beginning(x), middle(y) and end(z).
-In addition to that, since there are many interrogative
-sentences in the dialogue, another tag(q) was added to
-mark on.
+### Minimizing the number of named entities
+The novel usually contains many characters, more than 10 is not a rare case even in short stories. However, named entities can dominate the sentence vector. They should be minimized as much as they could to avoid negative influence in training the models.
 
----------
-Tag & Meaning \\
-\hline
-\abovespace \centering
-a & Major sentence \\
-c & Minor sentence \\
-b x & Dialogue, Beginning \\
-b y & Dialogue, Middle \\
-b z & Dialogue, End \\
-\belowspace \centering
-b x/y/z q & Dialogue, Interrogative sentence \\
-----------
+### Sentence tagging
+Sentence tagging was inspired by [1]. According to the author, the scene - a basic unit of the novel - works as one of four chords of fiction [1]. The two major chords are action and reaction, while the two minor chords are setup and deepening. Action and reaction tend to dominate, with the minor chords dropping in. He also claims that concatenating scenes can simply finish writing a novel. What we have done is tuning his idea a little bit so the model can utilize it. We set our goal to generate a scene by stacking three types of sentences instead of building a novel with four chords of scenes. We sorted sentences out with 3 main tags - **major sentence(a)**, **dialogue(b)** and **minor sentence(c)** - and divided the second part, the dialogue, into **beginning(x)**, **middle(y)** and **end(z)**. In addition to that, since there are many interrogative sentences in the dialogue, another **tag(q)** was added to mark on.
 
-To explain each group in detail, major sentence refers
-to a sentence that is crucially related to the main plot.
-If this sentence is removed from the novel, the story
-becomes really awkward and nonsensical. minor sentence
-refers to a sentence that is opposite to the major
-sentence. Even though this sentence is not contained in
-the novel, it has no problem for readers to understand
-the content. But they are important because they work
-like a seasoning in the food which keeps the reader
-from being tired of following the main plot. In terms
-of Doc2Vec, each document vector is comprised of the
-vectorized set of PoS tagged words in a given sentence,
-including a sentence tag - that we have additionally
-put - that can have an eect on making the document
-vector. Running with this processed data, the model is
-able to understand how the sentences are proceeded.
-Below is the example of sentence tagging.
+| Tag | Meaning |
+| ---  | --- |
+| a | Major sentence |
+| c | Minor sentence |
+| b x | Dialogue, Beginning |
+| b y | Dialogue, Middle |
+| b z | Dialogue, End |
+| b x/y/z q | Dialogue, Interrogative sentence |
 
-Before sentence tagging: 시끌시끌하던 예진이의 방쪽으로 슬쩍 고개를 돌려봤던 준호는 폭 한숨을 내쉬며 다시 영단어집으로 시선을 끌어내렸다. 하지만 저쪽방이 하도 소란스러워서 이내 책을 덮어버렸다.
-``아우 진짜 저게 누나만 아니었으면 확 그냥"
-``아니었음 어쩌려고 우리가 질게 뻔하잖아?"
-``하긴"
-이 집의 맏딸이자 이 쌍둥이의 누나인 김전영 양은 키도 160이 채 안되고 전체적으로 몸이 작지만 특공무술 유단자이다.
+To explain each group in detail, the major sentence refers to a sentence that is crucially related to the main plot. If this sentence is removed from the novel, the story becomes really awkward and nonsensical. the minor sentence refers to a sentence that is opposite to the major sentence. Even though this sentence is not contained in the novel, it has no problem for readers to understand the content. But they are important because they work like a seasoning in the food which keeps the reader from being tired of following the main plot. In terms of Doc2Vec, each document vector is comprised of the vectorized set of PoS tagged words in a given sentence, including a sentence tag - that we have additionally
+put - that can have an effect on making the document vector. Running with this processed data, the model is able to understand how the sentences proceed. Below is the example of sentence tagging.
 
-After sentence tagging: 시끌시끌하던 예진이의 방쪽으로 슬쩍 고개를 돌려봤던 준호는 폭 한숨을 내쉬며 다시 영단어집으로 시선을 끌어내렸다 a. 하지만 저쪽방이 하도 소란스러워서 이내 책을 덮어버렸다 a. 아우 진짜 저게 누나만 아니었으면 확 그냥 b x. 아니었음 어쩌려고 우리가 질게 뻔하잖아 b y q. 하긴 b z. 이 집의 맏딸이자 이 쌍둥이의 누나인 김전영 양은 키도 160이 채 안되고 전체적으로 몸이 작지만 특공무술 유단자이다 c.
+>Before sentence tagging: 시끌시끌하던 예진이의 방쪽으로 슬쩍 고개를 돌려봤던 준호는 폭 한숨을 내쉬며 다시 영단어집으로 시선을 끌어내렸다. 하지만 저쪽방이 하도 소란스러워서 이내 책을 덮어버렸다. "아우 진짜 저게 누나만 아니었으면 확 그냥" "아니었음 어쩌려고 우리가 질게 뻔하잖아?" "하긴" 이 집의 맏딸이자 이 쌍둥이의 누나인 김전영 양은 키도 160이 채 안되고 전체적으로 몸이 작지만 특공무술 유단자이다.
+
+>After sentence tagging: 시끌시끌하던 예진이의 방쪽으로 슬쩍 고개를 돌려봤던 준호는 폭 한숨을 내쉬며 다시 영단어집으로 시선을 끌어내렸다 a. 하지만 저쪽방이 하도 소란스러워서 이내 책을 덮어버렸다 a. 아우 진짜 저게 누나만 아니었으면 확 그냥 b x. 아니었음 어쩌려고 우리가 질게 뻔하잖아 b y q. 하긴 b z. 이 집의 맏딸이자 이 쌍둥이의 누나인 김전영 양은 키도 160이 채 안되고 전체적으로 몸이 작지만 특공무술 유단자이다 c.
