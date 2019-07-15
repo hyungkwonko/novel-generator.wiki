@@ -20,7 +20,7 @@ Using the motivations and datasets, we built 5 different LSTM-based AI models. E
 
 <br><br>
 
-## *Related works* :information_source:
+## *Related works* 🎖
 ![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img3.png)
 
 As the topmost companies like Google, PayPal, and Netflix are creating values by adopting deep learning models, the powerful performance of deep learning is proven in numerous fields including text generation. With the growth of the AI industry, many works of AI-based text generation that uses deep learning as a base architecture are announced these days. Nevertheless, the high level of human intervention all over the generating process is still the universal tendency we can
@@ -32,7 +32,7 @@ What listed above are breakthroughs in the work of AI-based text generation. But
 
 <br><br>
 
-## *Long Short Term Memory* :information_source:
+## *Long Short Term Memory* 💣 
 ![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img4.png)
 ![](https://github.com/hyungkwonko/novel-generator/blob/master/img/img5.png)
 RNN is known for its bad performance when related information and the application of it is long in distance
@@ -40,7 +40,7 @@ because of the vanishing gradient problem [3]. LSTM was introduced in [8] to sol
 
 <br><br>
 
-## *Word Embedding* :information_source:
+## *Word Embedding* 🛐 
 The previous approach of word embedding includes one-hot encoding however this was not suitable to capture the similarities and differences among the training words as well as it spent a lot of space because of its sparse characteristic. As a new methodology, NNLM was proposed [2] in early 2000 but took too much time in the training session. Though a few years later, Word2Vec was able to solve this by introducing forward and backward propagation that makes the
 model structure more simplified, which results in an outstanding performance [14]. Word2Vec is known to have two main advantages, memory efficiency and the ability to capture the relationships among the training words.
 
@@ -105,7 +105,7 @@ put - that can have an effect on making the document vector. Running with this p
 
 <br><br>
 
-## *Models* :information_source:
+## *Models* 🏗 
 
 ### Temperature function
 Temperature function is mostly used to normalize values within the softmax function. As avoid overfitting was essential in predicting the next sentence, we implemented it inside the model and optimized the parameter empirically. The application of it can be summarized as the following order.
@@ -140,7 +140,7 @@ as a basic unit instead of two.
 
 <br><br>
 
-## *Experiments* :information_source:
+## *Experiments* 💥 
 
 #### Generating procedure
 The whole process of the experiment can be summed
@@ -161,14 +161,14 @@ The title of the novel, BanHangA, is named after one of the training dataset's t
 
 <br><br>
 
-## *Conclusion and Future Work* :information_source:
+## *Conclusion and Future Work* 📤 
 
 The main drawback of AI written novels is that it does not have a big flow but a group of small streams. This is often a trend found in the latest web-novels but hard to be called as a flawless novel. Nevertheless, there are novels without plots. For example, the novelist D. Richardson wrote 'Pilgrimage' on 1915 using one of the famous writing technique nowadays, the stream of consciousness which proved that a novel can have a deviate format [10]. It was criticized not following the conventional writing style of that period but the assessment of her is quite opposite these days. Likewise,
 a new genre of art can be created from somewhere that was not expected at the beginning. Last but not least, the index to evaluate good novels remains as future work. This would make computers to generate a novel with pure beauty.
 
 <br><br>
 
-## *References* :information_source:
+## *References* 📚 
 [1] Bell, J. S., Write great fiction: plot and structure, Writer's Digest Books, pp.113-129 (2004)
 
 [2] Bengio, Y. and Ducharme, R., Vincent, P. and Janvin, C.. A neural probabilistic language model. Journal of Machine Learning Research, 3:1137{1155 (2003)
